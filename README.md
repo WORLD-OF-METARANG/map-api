@@ -1,15 +1,18 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<div dir="ltr" lang="en-US" itemscope itemtype="https://schema.org/SoftwareSourceCode">
+<!-- METARANG-DOC-REV: 2026-12-20T20:32:07Z | b3038645b100 -->
+<div itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / map-api" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/map-api" />
   <meta itemprop="programmingLanguage" content="Node.js 22, Express 4.22.3, MySQL2 3.24.6, Axios 1.21.0, CORS 2.8.5, MySQL 8.4 LONGBLOB Cache, Docker Compose" />
   <meta itemprop="version" content="AUDIT-v2026.12.19-R3" />
   <meta itemprop="inLanguage" content="en-US" />
+</div>
 
 ![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
 **Official Languages (7/7):** [English](https://github.com/WORLD-OF-METARANG/map-api/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/map-api/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/map-api/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/map-api/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/map-api/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/map-api/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/map-api/blob/main/docs/i18n/README.ja.md)
-> **Governance Role (`3d-spatial-unity` · `REPO-026`):** HTTP vector-tile (`.mvt`) and font-glyph (`.pbf`) caching gateway (`api-map.metarang.com`) powering `map-web`, `app-reactjs`, and `web-nextjs` across **World of MetaRang** (`18` tracked files, `344` source/config/workflow LOC, `12` indexed symbols). Built with **Node.js 22**, **Express `4.22.3`**, **MySQL2 `3.24.6`**, and **MySQL `8.4`** (`schema.sql`: `tiles` and `fonts` `LONGBLOB` tables). **Critical Offline-Sovereignty Audit Finding (`SEC-MA-01`):** although `.github/readme.md` describes an aspirational 100% offline Go + PostGIS + PMTiles zoom-20 architecture, the actual `200`-LOC `index.js` performs pull-through HTTP fetches to external CartoCDN (`tiles-a.basemaps.cartocdn.com` & `tiles.basemaps.cartocdn.com`) on cache miss, causing HTTP `500` failures during international internet disruptions.
+
+> **Architectural Role (`3d-spatial-unity` · `REPO-026`):** Meli-MAP Backend (WORLD-OF-METARANG/map-api) is the core geospatial data and vector tile serving infrastructure for MetaRang (Metaverse Rang), developed under Paradise Supply Chain Holding (WORLD-OF-METARANG).
 <!-- METARANG-7LANG-HEADER-END -->
 
 # `WORLD-OF-METARANG / map-api` (National Map Vector-Tile & Font-Glyph Caching Gateway — Node.js 22 + MySQL 8.4)
@@ -210,5 +213,3 @@ Every engineering, GIS dataset, or documentation change across the 40-repository
 - **Vault 3 (`repo-topology`):** `topology/agents-guides/map-api.GEMINI.md` (mirrored to root `GEMINI.md`)
 - **Vault 4 (`executive-specs`):** `architecture/dossiers/3d-spatial-unity/map-api-charter.md`
 - **Vault 5 (`metarang-media`):** `geo-dossiers/map-api.md` (`Schema.org/SoftwareSourceCode`)
-
-</div>
