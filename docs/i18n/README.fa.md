@@ -1,0 +1,214 @@
+<!-- METARANG-7LANG-HEADER-START -->
+<div dir="rtl" lang="fa-IR" itemscope itemtype="https://schema.org/SoftwareSourceCode">
+  <meta itemprop="name" content="WORLD-OF-METARANG / map-api" />
+  <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/map-api" />
+  <meta itemprop="programmingLanguage" content="Node.js 22, Express 4.22.3, MySQL2 3.24.6, Axios 1.21.0, CORS 2.8.5, MySQL 8.4 LONGBLOB Cache, Docker Compose" />
+  <meta itemprop="version" content="AUDIT-v2026.12.19-R3" />
+  <meta itemprop="inLanguage" content="fa-IR" />
+
+![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
+
+**زبان‌های رسمی (۷/۷):** [English](https://github.com/WORLD-OF-METARANG/map-api/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/map-api/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/map-api/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/map-api/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/map-api/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/map-api/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/map-api/blob/main/docs/i18n/README.ja.md)
+> **Governance Role (`3d-spatial-unity` · `REPO-026`):** درگاه HTTP کشینگ و سروینگ تایل‌های برداری (`.mvt`) و گلیف‌های فونت (`.pbf`) نقشه ملی (`api-map.metarang.com`) در اکوسیستم **متاورس رنگ (متارنگ)** که فرانت‌اندهای `map-web`، `app-reactjs` و `web-nextjs` را تغذیه می‌کند (`18` فایل ردیابی‌شده، `344` خط کد و پیکربندی، `12` نماد نمایه‌شده). این سرویس با **Node.js 22**، **Express `4.22.3`**، **MySQL2 `3.24.6`** و **MySQL `8.4`** (جداول `LONGBLOB` در `schema.sql`) پیاده‌سازی شده است. **یافته بحرانی حاکمیت آفلاین (`SEC-MA-01`):** برخلاف سند آرمانی `.github/readme.md` (معماری ۱۰۰٪ محلی Go + PostGIS + PMTiles تا زوم ۲۰)، کد اجرایی ۲۰۰ خطی `index.js` هنگام Cache Miss به CDN خارجی Carto (`basemaps.cartocdn.com`) متصل می‌شود و در زمان قطعی اینترنت بین‌الملل خطای `500` برمی‌گرداند.
+<!-- METARANG-7LANG-HEADER-END -->
+
+# `WORLD-OF-METARANG / map-api` (درگاه کشینگ تایل‌های برداری و فونت‌های نقشه ملی — Node.js 22 و MySQL 8.4)
+
+درگاه HTTP کشینگ و سروینگ تایل‌های برداری (`.mvt`) و گلیف‌های فونت (`.pbf`) نقشه ملی (`api-map.metarang.com`) در اکوسیستم **متاورس رنگ (متارنگ)** که فرانت‌اندهای `map-web`، `app-reactjs` و `web-nextjs` را تغذیه می‌کند (`18` فایل ردیابی‌شده، `344` خط کد و پیکربندی، `12` نماد نمایه‌شده). این سرویس با **Node.js 22**، **Express `4.22.3`**، **MySQL2 `3.24.6`** و **MySQL `8.4`** (جداول `LONGBLOB` در `schema.sql`) پیاده‌سازی شده است. **یافته بحرانی حاکمیت آفلاین (`SEC-MA-01`):** برخلاف سند آرمانی `.github/readme.md` (معماری ۱۰۰٪ محلی Go + PostGIS + PMTiles تا زوم ۲۰)، کد اجرایی ۲۰۰ خطی `index.js` هنگام Cache Miss به CDN خارجی Carto (`basemaps.cartocdn.com`) متصل می‌شود و در زمان قطعی اینترنت بین‌الملل خطای `500` برمی‌گرداند.
+
+> **اعلان امنیتی و مخزن عمومی:** هرگز رمزهای پایگاه‌داده تولید، کلیدهای امضا، فایل‌های `.env` محرمانه یا توکن‌های رمزنگاری‌نشده را در شاخه‌ها، ایشوها یا Pull Requestهای عمومی ثبت نکنید. آسیب‌پذیری‌های امنیتی را صرفاً به‌صورت محرمانه مطابق `SECURITY.md` گزارش دهید.
+
+---
+
+## ۱. نقش معماری و طبقه‌بندی حاکمیتی چهاربعدی (4D Taxonomy)
+
+درگاه HTTP کشینگ و سروینگ تایل‌های برداری (`.mvt`) و گلیف‌های فونت (`.pbf`) نقشه ملی (`api-map.metarang.com`) در اکوسیستم **متاورس رنگ (متارنگ)** که فرانت‌اندهای `map-web`، `app-reactjs` و `web-nextjs` را تغذیه می‌کند (`18` فایل ردیابی‌شده، `344` خط کد و پیکربندی، `12` نماد نمایه‌شده). این سرویس با **Node.js 22**، **Express `4.22.3`**، **MySQL2 `3.24.6`** و **MySQL `8.4`** (جداول `LONGBLOB` در `schema.sql`) پیاده‌سازی شده است. **یافته بحرانی حاکمیت آفلاین (`SEC-MA-01`):** برخلاف سند آرمانی `.github/readme.md` (معماری ۱۰۰٪ محلی Go + PostGIS + PMTiles تا زوم ۲۰)، کد اجرایی ۲۰۰ خطی `index.js` هنگام Cache Miss به CDN خارجی Carto (`basemaps.cartocdn.com`) متصل می‌شود و در زمان قطعی اینترنت بین‌الملل خطای `500` برمی‌گرداند.
+
+| بُعد حاکمیتی | مقدار راستی‌آزمایی‌شده از کد منبع | مرجع رسمی |
+| :--- | :--- | :--- |
+| **Repository ID & Package** | `REPO-026` · `WORLD-OF-METARANG/map-api` · `Meli MAP Backend` (unversioned Node.js 22) | `audit-engine/catalog/index-40-repos.json` |
+| **Dimension 1 — Science Branch** | `3d-spatial-unity` (National GIS Tile & Glyph Backend) | `audit-engine/catalog/index-40-repos.json` |
+| **Dimension 2 — Execution Plane** | `Backend-Go-Laravel` (`container-cluster-horizontal` — Node.js 22 Express + MySQL 8.4) | `repo-topology/topology/repos.json` |
+| **Dimension 3 — Criticality Tier** | `Tier-2-Core-Domain` | `executive-specs/architecture/org-40-taxonomy.json` |
+| **Dimension 4 — Audit Version & Readiness** | `AUDIT-v2026.12.19-R3` · **`83%`** | `audit-engine` Forensic Vault |
+| **Baseline Commit SHA (`origin/main`)** | `108f670422c3023347e1a740f1a659674b07b696` | `git rev-parse origin/main` |
+| **Codebase Footprint** | **`18`** tracked files · **`6`** non-test source/config modules (`344` LOC) · **`0`** test files | Direct AST & Git scan of `origin/main` |
+| **Indexed Symbols / Datasets** | **`12`** indexed symbols & geospatial artifacts | `code-graph/snapshots/repos/map-api.symbols.json` |
+| **Offline-Sovereignty GIS Posture** | `CRITICAL_FAILURE (HARD_EXTERNAL_CDN_ON_CACHE_MISS)` · `2` CartoCDN URLs in `index.js` · `0` PMTiles/MBTiles/PostGIS code | `audit-engine` Stage `stage7b-gis` |
+| **License & Ownership** | `AGPL-3.0-only` · CODEOWNER `@hosseinqadiri` | `LICENSE`, `.github/CODEOWNERS` |
+| **Atomic-Lock Peers** | `map-web`, `geo-maps`, `app-reactjs`, `web-nextjs`, `shared-contracts`, `ci-actions` | Cross-repo dependency mesh |
+| **Primary Domains & Bale Group** | `api-map.metarang.com`, `map.metarang.com`, `world.metarang.com` · `repo:map-api` (`team_chat_id: 5540189949`) | `github-bale-router/kv-seed.json` |
+
+---
+
+## ۲. معماری میان‌مخزنی و توپولوژی حاکمیت آفلاین GIS
+
+### ۲.۱ نمودار جریان وابستگی‌ها و شعاع اثر میان‌مخزنی
+
+```mermaid
+flowchart LR
+    MW["map-web (map.metarang.com)"] -->|"GET /tiles/{z}/{x}/{y}.mvt & /fonts/*"| API["map-api (Express 4.22.3 · index.js)"]
+    REACT["app-reactjs & web-nextjs"] -->|"Shared Tile/Font Requests"| API
+    API -->|"Single Connection (SEC-MA-03)"| DB[("MySQL 8.4 (map_main.tiles, fonts LONGBLOB)")]
+    API -->|"CRITICAL Cache-Miss Egress (SEC-MA-01)"| CARTO["External CartoCDN (basemaps.cartocdn.com)"]
+    PMT["Target P0: Local PMTiles/MBTiles z0..z20 + PostGIS"] -.->|"MR-MA-01-OFFLINE-PMTILES-Z20"| API
+```
+
+### ۲.۲ نمودار توالی زمان اجرا، تایل‌های برداری و پایداری آفلاین
+
+```mermaid
+sequenceDiagram
+    participant Client as map-web / app-reactjs / web-nextjs
+    participant API as map-api (index.js)
+    participant MySQL as MySQL 8.4 (LONGBLOB Cache)
+    participant Carto as External CartoCDN (BLOCKER)
+    Client->>API: GET /tiles/{z}/{x}/{y}.mvt (CORS_ORIGIN check, no rate limit)
+    API->>MySQL: SELECT data FROM tiles WHERE zoom=? AND x=? AND y=?
+    alt Cache Hit
+        MySQL-->>API: LONGBLOB MVT bytes
+        API-->>Client: 200 application/vnd.mapbox-vector-tile (no Cache-Control/ETag)
+    else Cache Miss (Fails Offline!)
+        API->>Carto: axios GET tiles-a.basemaps.cartocdn.com/... (no timeout!)
+        Carto-->>API: MVT buffer (or network timeout/block -> HTTP 500)
+        API->>MySQL: INSERT INTO tiles ... ON DUPLICATE KEY UPDATE
+        API-->>Client: 200 application/vnd.mapbox-vector-tile
+    end
+```
+
+---
+
+## ۳. کالبدشکافی ساختار کد و ماتریس کامل نمادهای عمومی (AST)
+
+### ۳.۱ ساختار دایرکتوری‌های راستی‌آزمایی‌شده مخزن
+
+```text
+map-api/
+├── .github/
+│   ├── CODEOWNERS                      # Canonical @hosseinqadiri ownership
+│   ├── readme.md                       # Aspirational Persian offline Go/PostGIS/PMTiles spec (drifted -> SEC-MA-01)
+│   └── workflows/metarang-core.yml     # ci-actions@v2 caller (needs: [governance] drift -> SEC-MA-04)
+├── index.js                            # 200-LOC Express 4 server (/health, /tiles/:z/:x/:y, /fonts/:stack/:range)
+├── schema.sql                          # 17-LOC MySQL InnoDB schema (map_main.tiles & map_main.fonts LONGBLOB)
+├── package.json                        # Unnamed package (axios, cors, express, mysql2; 0 test/lint scripts)
+├── package-lock.json                   # 96 locked packages (express 4.22.3, axios 1.21.0, mysql2 3.24.6)
+├── Dockerfile                          # docker.arvancloud.ir/node:22-alpine (unpinned, root user, no HEALTHCHECK)
+├── docker-compose.yml                  # app (port 3001) + mysql:8.4 with schema.sql init mount
+├── vercel.json                         # Legacy serverless manifest (incompatible with persistent MySQL)
+├── .env.example                        # DB passwords + CORS_ORIGIN (contains malformed token `5175` -> SEC-MA-03)
+└── SECURITY.md / CONTRIBUTING.md / CODE_OF_CONDUCT.md / LICENSE (AGPL-3.0)
+```
+
+### ۳.۲ نمادها، مسیرهای API و دیتاست‌های جغرافیایی استخراج‌شده
+
+Full `12`-entry snapshot is archived in `WORLD-OF-METARANG/code-graph/snapshots/repos/map-api.symbols.json`:
+
+| نماد / مسیر / دیتاست | نوع | فایل و خط منبع |
+| :--- | :--- | :--- |
+| `MetaRang Unified Governance & CI` | `workflow` | `.github/workflows/metarang-core.yml:5` |
+| `allowedOrigins` | `constant` | `index.js:6` |
+| `scheduleReconnect` | `function` | `index.js:16` |
+| `handleDisconnect` | `function` | `index.js:27` |
+| `query` | `function` | `index.js:53` |
+| `baseUrl (CartoCDN upstream)` | `constant` | `index.js:67` |
+| `downloadTile` | `function` | `index.js:70` |
+| `GET /health` | `http_endpoint` | `index.js:80` |
+| `GET /tiles/:zoom/:x/:y` | `http_endpoint` | `index.js:84` |
+| `downloadFontData` | `function` | `index.js:124` |
+| `GET /fonts/:fontStack/:fontRange` | `http_endpoint` | `index.js:171` |
+| `map_main.{tiles,fonts}` | `sql_schema` | `schema.sql:4` |
+
+---
+
+## ۴. راستی‌آزمایی قراردادها، پروتکل‌ها و پیوندهای میان‌مخزنی
+
+### ۴.۱ ماتریس انطباق قراردادها و حاکمیت آفلاین
+
+| مخزن همتا / قرارداد | پروتکل / رابط | وضعیت راستی‌آزمایی ممیزی |
+| :--- | :--- | :--- |
+| `map-web` / `app-reactjs` / `web-nextjs` | `GET /tiles/{z}/{x}/{y}.mvt` & `GET /fonts/{fontstack}/{range}` | ACTIVE IN PROD (Zero `Cache-Control`/`ETag`, fails offline on cache miss) |
+| `shared-contracts` | OpenAPI 3.1 (`openapi/map-api/openapi.yaml`) | MISSING (`MR-MA-01-OFFLINE-PMTILES-Z20` queued) |
+| `.github/readme.md` Spec | `/api/v1/tiles/{z}/{x}/{y}.pbf`, `/api/v1/geocode/{search,reverse}`, PMTiles/PostGIS | CRITICAL DRIFT (`SEC-MA-01`: 0 of 7 `/api/v1/*` routes exist in `index.js`) |
+| `geo-maps` | Ariana Island parcel polygons -> vector tiles | DISCONNECTED (No Tippecanoe PMTiles ingestion into `map-api`) |
+| `ci-actions@v2` | `metarang-core.yml` 4-gate caller | DRIFT (`SEC-MA-04`: `ai-spec-gate.needs` omits `security-gate`) |
+
+### ۴.۲ نمونه استاندارد یکپارچه‌سازی و فراخوانی پروتکل
+
+```bash
+# Live HTTP API surface verified in index.js (lines 80, 84, 171)
+curl -fsS http://localhost:3001/health
+# -> {"status":"ok"}
+
+# Vector tile fetch (served from MySQL LONGBLOB cache or fetched from CartoCDN on miss)
+curl -fsS -o tile.mvt http://localhost:3001/tiles/11/1309/802.mvt
+
+# Font glyph range PBF fetch (validated regex: /^[a-zA-Z0-9 _-]+$/ and /^\d+-\d+$/, max 0xffff)
+curl -fsS -o glyph.pbf "http://localhost:3001/fonts/Noto%20Sans%20Regular/0-255"
+```
+
+---
+
+## ۵. دستورات دقیق نصب، همگام‌سازی، ساخت و اعتبارسنجی محلی
+
+```bash
+# 1. Install locked production dependencies (Node.js 22+)
+npm ci --omit=dev --no-audit --no-fund
+
+# 2. Verify JS syntax & JSON manifests
+node --check index.js
+python3 -m json.tool package.json > /dev/null
+python3 -m json.tool vercel.json > /dev/null
+
+# 3. Bootstrap MySQL 8.4 + API via Docker Compose (requires .env from .env.example)
+cp .env.example .env
+# Edit .env with strong MYSQL_ROOT_PASSWORD, DB_PASSWORD, and sanitized HTTPS CORS_ORIGIN
+docker compose up -d --build
+```
+
+---
+
+## ۶. ماتریس پیکربندی محیط اجرا، اهداف ساخت و حاکمیت آفلاین
+
+| کلید پیکربندی / هدف | دامنه / لایه | نقش عملیاتی و مرز امنیتی |
+| :--- | :--- | :--- |
+| `PORT` | Express Server | HTTP listen port on `0.0.0.0` (default `3001`, `index.js:197-198`). |
+| `DB_HOST` / `DB_PORT` / `DB_USER` / `DB_PASSWORD` / `DB_NAME` | MySQL 8.4 Cache | Defaults to `127.0.0.1:3306`, `root`, empty password, `map_main`; single non-pooled connection (`SEC-MA-03`). |
+| `MYSQL_ROOT_PASSWORD` | Docker Compose DB | Required root password for `mysql:8.4` container initialization (`docker-compose.yml:24`). |
+| `CORS_ORIGIN` | CORS Allowlist | Comma-separated allowed browser origins (`index.js:6-14`); `.env.example:3` includes invalid bare `5175` and `http://` prod URLs (`SEC-MA-03`). |
+| `baseUrl` (Hardcoded) | Upstream Tile Source | Hardcoded `https://tiles-a.basemaps.cartocdn.com/vectortiles/carto.streets/v1/` (`SEC-MA-01` offline blocker). |
+
+---
+
+## ۷. حاکمیت ۴ دروازه بدون دورزدن `ci-actions@v2` و یافته‌های ممیزی فعال
+
+### ۷.۱ چهار دروازه سخت و اجباری CI/CD (`Zero-Override`)
+
+| دروازه سخت | ورک‌فلوی مشترک (`ci-actions@v2`) | دامنه اجرای قطعی |
+| :--- | :--- | :--- |
+| دروازه ۱: `governance` | `reusable-pr-governance.yml@v2` | اعتبارسنجی عنوان Conventional Commit، امضای DCO (`Signed-off-by`)، شناسه شهروندی (`HM-\d{4,10}`)، `Task-UID` و اتصال `Closes WORLD-OF-METARANG/<repo>#<num>`. |
+| دروازه ۲: `auto-ci` + `domain-pr-gates` | `reusable-auto-ci.yml@v2` و `reusable-domain-pr-gates.yml@v2` | تشخیص خودکار پشته فناوری، اعتبارسنجی JSON/GeoJSON/YAML، ساخت Vite/Node و دروازه‌های دامنه GIS با الزام قطعی LF. |
+| دروازه ۳: `security-gate` | `reusable-security-gate.yml@v2` | اجرای اسکن اسرار Gitleaks، تحلیل ایستای Semgrep SAST، اسکن آسیب‌پذیری Trivy، قفل ۴۰ کاراکتری SHA اکشن‌ها و بازرسی تیم قرمز هوش مصنوعی. |
+| دروازه ۴: `ai-spec-gate` | `reusable-ai-spec-gate.yml@v2` | ممیزی خط‌به‌خط دیف PR در برابر مشخصات قطعی ایشوی `task-hub` و سند دوزبانه تحویل `docs/tasks/<TASK-UID>/README.md`. |
+
+### ۷.۲ فهرست یافته‌های فعال امنیتی، حاکمیت آفلاین و معماری (`AUDIT-v2026.12.19-R3`)
+
+| شناسه یافته | شدت | نشانی فایل:خط و منشأ کامیت | شواهد کالبدشکافی راستی‌آزمایی‌شده |
+| :--- | :---: | :--- | :--- |
+| `SEC-MA-01` | **CRITICAL** | `index.js:67-78,154-195; .github/readme.md` (`00cdb48` / `fbce50e`) | Hard runtime dependency on external CartoCDN (`basemaps.cartocdn.com`) breaking offline sovereignty on every cache miss, plus total architectural divergence from `.github/readme.md` Go/PostGIS/PMTiles z20 spec. |
+| `SEC-MA-02` | **HIGH** | `index.js:70-122,171-195` (`00cdb48` / `parsa`) | Unbounded `z/x/y` tile coordinates (`z > 20` accepted), zero rate limiting, missing `timeout` and `maxRedirects: 0` in `downloadTile()`, and unbounded MySQL `LONGBLOB` writes enabling disk-exhaustion DoS. |
+| `SEC-MA-03` | **HIGH** | `index.js:11-65,80-82; .env.example:3` (`00cdb48` / `eeda109` / `parsa`) | Single non-pooled `mysql.createConnection()`, fake `/health` probe (never pings DB), malformed `5175` token + plaintext `http://` prod origins in `.env.example`, and missing `helmet`/`Cache-Control`/`ETag` headers. |
+| `SEC-MA-04` | **MEDIUM** | `package.json; Dockerfile; vercel.json; metarang-core.yml:32-46` (`66e7a23` / `f6267ba` / `108f670`) | Zero automated tests, unnamed `package.json`, unpinned root mirror Docker image without `HEALTHCHECK`, stale `vercel.json`, missing `shared-contracts` OpenAPI spec, and `ai-spec-gate.needs` missing `security-gate`. |
+
+---
+
+## ۸. گردش‌کار Issue-First در `task-hub`، ثبت XP و ۵ خزانه حاکمیتی
+
+تمامی تغییرات مهندسی، داده‌های جغرافیایی یا مستندات در اکوسیستم ۴۰ مخزنی **متاورس رنگ (متارنگ)** از چرخه واحد و قطعی `WORLD-OF-METARANG/task-hub` پیروی می‌کنند. ارسال مستقیم به `main` ممنوع است. مشارکت‌کنندگان پیش از Push شاخه، `Task-UID` مصوب را دریافت کرده و زیر‌ایشوی مخزن را از طریق Sub-Issues API متصل می‌کنند، هر کامیت را با DCO (`git commit -s`) امضا می‌نمایند، سند دوزبانه `docs/tasks/<TASK-UID>/README.md` را ثبت می‌کنند و PR را با قالب ۴ بخشی XP Ledger باز می‌کنند. پس از مرج، `task-hub` به‌صورت خودکار امتیاز XP و رزومه بین‌المللی متن‌باز را به‌روزرسانی و رسید امضاشده ۱۱ فیلدی را به گروه بله مخزن ارسال می‌کند.
+
+**آرشیو همگام ۵ خزانه حاکمیتی (`AUDIT-v2026.12.19-R3`):**
+- **Vault 1 (`audit-engine`):** `catalog/3d-spatial-unity/map-api/FORENSIC_DOSSIER.md` & `technical-analysis.json` (`v2.3.0`)
+- **Vault 2 (`code-graph`):** `snapshots/repos/map-api.symbols.json` (`12` entries)
+- **Vault 3 (`repo-topology`):** `topology/agents-guides/map-api.GEMINI.md` (mirrored to root `GEMINI.md`)
+- **Vault 4 (`executive-specs`):** `architecture/dossiers/3d-spatial-unity/map-api-charter.md`
+- **Vault 5 (`metarang-media`):** `geo-dossiers/map-api.md` (`Schema.org/SoftwareSourceCode`)
+
+</div>
